@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Budgetify — Delete Your Data</title>
-<meta name="description" content="How to delete your data in Budgetify, the offline personal budgeting app. All data is stored on your device; delete it any time by clearing app storage or uninstalling.">
+<meta name="description" content="How to delete your data in Budgetify, the on-device personal budgeting app. All data is stored on your device; delete it any time by clearing app storage or uninstalling.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Budgetify">
 <meta property="og:title" content="Budgetify — Delete Your Data">
-<meta property="og:description" content="How to delete your data in Budgetify, the offline personal budgeting app. All data is stored on your device; delete it any time by clearing app storage or uninstalling.">
+<meta property="og:description" content="How to delete your data in Budgetify, the on-device personal budgeting app. All data is stored on your device; delete it any time by clearing app storage or uninstalling.">
 <meta property="og:url" content="https://budgetify.dev/data-deletion/">
 <meta property="og:image" content="https://budgetify.dev/assets/icon.png?v=2">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Budgetify — Delete Your Data">
-<meta name="twitter:description" content="How to delete your data in Budgetify, the offline personal budgeting app. All data is stored on your device; delete it any time by clearing app storage or uninstalling.">
+<meta name="twitter:description" content="How to delete your data in Budgetify, the on-device personal budgeting app. All data is stored on your device; delete it any time by clearing app storage or uninstalling.">
 <meta name="twitter:image" content="https://budgetify.dev/assets/icon.png?v=2">
 <link rel="canonical" href="https://budgetify.dev/data-deletion/">
 <link rel="icon" type="image/png" href="../assets/icon.png?v=2">
@@ -42,12 +42,13 @@
   <div class="divider"></div>
   <p class="meta"><b>App:</b> Budgetify (Android) &nbsp;·&nbsp; <b>Contact:</b> <a href="mailto:budgetify.dev@gmail.com">budgetify.dev@gmail.com</a></p>
 
-  <p class="lede" style="margin-top:22px">Budgetify runs <strong>entirely on your phone</strong>. It has no user accounts and no servers, and it does not request internet access — so the developer never receives or stores any of your data. There is nothing on our side to request the deletion of, and no waiting on us: <strong>you can erase everything Budgetify has stored, instantly and completely, from your own device</strong>. Here's how.</p>
+  <p class="lede" style="margin-top:22px">Budgetify runs <strong>entirely on your phone</strong>. It has no user accounts and no servers, so the developer never receives or stores your financial data. There is nothing on our side to request the deletion of, and no waiting on us: <strong>you can erase everything Budgetify has stored, instantly and completely, from your own device</strong>. Here's how.</p>
 
   <h2>What data Budgetify stores (all on your device)</h2>
   <p>Budgetify keeps the following in its private, on-device storage only. None of it is ever uploaded or backed up automatically:</p>
   <ul>
     <li>Bank transaction details parsed from SMS (amount, date, merchant/payee, account) and the relevant message text</li>
+    <li>Bank alert emails read from Gmail, if you connected it: the same transaction details and the alert paragraph</li>
     <li>Transactions you add manually</li>
     <li>Tags &amp; categories, budgets, and savings goals</li>
     <li>Net-worth entries, splits &amp; personal ledger, and recurring payments</li>
@@ -71,6 +72,14 @@
       Uninstalling the app removes its on-device database completely. Long-press the app icon and choose <em>Uninstall</em>, or remove it from <code>Settings → Apps</code>.
     </li>
     <li>
+      <strong>Disconnect Gmail, if you connected it</strong>
+      In Budgetify, <code>Settings → SMS Scanning → Bank alert emails → Disconnect</code> withdraws the app's access to your Gmail at Google straight away. You can also remove it at <a href="https://myaccount.google.com/permissions" rel="noopener" target="_blank">myaccount.google.com/permissions</a>. Alerts already read stay on your phone until you delete them, as above.
+    </li>
+    <li>
+      <strong>Switch off usage statistics, if you agreed to them</strong>
+      <code>Settings → Privacy &amp; Security</code>. This stops collection and deletes any statistics still waiting on your device. To ask for statistics already sent to Google Analytics to be deleted, email us.
+    </li>
+    <li>
       <strong>Delete files you exported or backed up yourself</strong>
       Any Excel, CSV, PDF, text export, or encrypted backup you chose to save lives wherever you put it (for example Downloads or a cloud drive). Delete those files there to remove those copies.
     </li>
@@ -82,7 +91,7 @@
       <dt>Deleted from your device</dt>
       <dd>Clearing app storage or uninstalling permanently removes <em>all</em> of the data listed above — transactions, SMS-derived details, tags, budgets, goals, net-worth entries, splits, recurring payments, gamification data, and preferences.</dd>
       <dt>Kept by the developer</dt>
-      <dd><strong>Nothing.</strong> Budgetify has no servers and collects no personal data, so we hold no copy of your information — there is no server-side data to delete and no retention period on our side.</dd>
+      <dd><strong>None of your financial data.</strong> Budgetify has no servers, so we hold no copy of your transactions, messages or balances — there is nothing server-side to delete. The one exception is usage statistics, and only if you agreed to them: Google Analytics keeps them for two months, and we will ask for them to be deleted if you write to us.</dd>
       <dt>Retention</dt>
       <dd>Your on-device data stays only as long as you keep it. It is removed the moment you delete it, clear the app's storage, or uninstall. Files you exported yourself remain under your control until you delete them.</dd>
     </dl>
@@ -95,7 +104,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <div>© 2026 Budgetify. Offline by design — your financial life is yours alone.</div>
+    <div>© 2026 Budgetify. Private by design — your financial life is yours alone.</div>
     <div class="fnav">
       <a href="../">Home</a>
       <a href="../faq/">FAQ</a>

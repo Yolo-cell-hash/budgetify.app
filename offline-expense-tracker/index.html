@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offline Expense Tracker for India — Works With No Internet At All</title>
-<meta name="description" content="An offline expense tracker for Android that works with no internet connection and no internet permission. Tracks bank and UPI spending on-device, in six Indian languages, with no account, no cloud and no ads.">
+<meta name="description" content="An offline expense tracker for Android that works with no internet connection. Tracks bank and UPI spending on-device, in six Indian languages, with no account, no cloud and no ads.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Budgetify">
 <meta property="og:title" content="Offline Expense Tracker for India — Works With No Internet At All">
-<meta property="og:description" content="An offline expense tracker for Android that works with no internet connection and no internet permission. Tracks bank and UPI spending on-device, in six Indian languages, with no account, no cloud and no ads.">
+<meta property="og:description" content="An offline expense tracker for Android that works with no internet connection. Tracks bank and UPI spending on-device, in six Indian languages, with no account, no cloud and no ads.">
 <meta property="og:url" content="https://budgetify.dev/offline-expense-tracker/">
 <meta property="og:image" content="https://budgetify.dev/assets/icon.png?v=2">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Offline Expense Tracker for India — Works With No Internet At All">
-<meta name="twitter:description" content="An offline expense tracker for Android that works with no internet connection and no internet permission. Tracks bank and UPI spending on-device, in six Indian languages, with no account, no cloud and no ads.">
+<meta name="twitter:description" content="An offline expense tracker for Android that works with no internet connection. Tracks bank and UPI spending on-device, in six Indian languages, with no account, no cloud and no ads.">
 <meta name="twitter:image" content="https://budgetify.dev/assets/icon.png?v=2">
 <link rel="canonical" href="https://budgetify.dev/offline-expense-tracker/">
 <link rel="icon" type="image/png" href="../assets/icon.png?v=2">
@@ -29,7 +29,7 @@
       "name": "What is the best offline expense tracker for India?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends what you mean by offline. Most apps described as offline still hold Android's INTERNET permission and simply queue data until a connection returns. Budgetify is offline in a stricter sense: it does not declare the INTERNET permission at all, so it cannot upload anything. It reads the bank and UPI transaction SMS your phone already receives, parses them on-device against over 1,600 Indian bank sender IDs, and builds budgets and analytics without an account or a server. It is free, Android-only, and available in English, Hindi, Marathi, Bengali, Telugu and Tamil."
+        "text": "It depends what you mean by offline. Most apps described as offline still hold Android's INTERNET permission and simply queue data until a connection returns. Budgetify is offline in a stricter sense: there is no account or server behind it, and nothing it reads is ever uploaded; its only network use is two optional features that stay off until you turn them on (bank alert emails read from Gmail on the phone, and opt-in usage statistics). It reads the bank and UPI transaction SMS your phone already receives, parses them on-device against over 1,600 Indian bank sender IDs, and builds budgets and analytics without an account or a server. It is free, Android-only, and available in English, Hindi, Marathi, Bengali, Telugu and Tamil."
       }
     },
     {
@@ -37,7 +37,7 @@
       "name": "Can an expense tracker work with no internet connection?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Everything a personal expense tracker needs is already on the phone: the transaction SMS your bank sends, and the arithmetic to summarise them. A connection is only required if the app syncs to a server, shows ads, or runs analytics. An app that does none of those works identically on a plane, in a tunnel or with mobile data switched off."
+        "text": "Yes. Everything a personal expense tracker needs is already on the phone: the transaction SMS your bank sends, and the arithmetic to summarise them. A connection is only required if the app syncs to a server, shows ads, runs analytics or fetches something like email. An app that needs none of those to track your money works identically on a plane, in a tunnel or with mobile data switched off."
       }
     },
     {
@@ -83,14 +83,14 @@
 
   <p class="lede">Budgetify is an Android expense tracker that runs entirely on your phone. It reads
   the bank and UPI transaction SMS you already receive, turns them into a categorised spending
-  picture, and never sends any of it anywhere — because it ships without Android's
-  <code>INTERNET</code> permission and physically cannot.</p>
+  picture, and never sends any of it anywhere. There is no account and no server of ours, and
+  everything works with mobile data switched off.</p>
 
   <div class="callout">
     <span class="pill">In one line</span>
     <p>A free, account-free expense tracker for Android that tracks Indian bank and UPI spending
-    automatically from SMS, works with mobile data switched off, and has no technical ability to
-    upload your financial data. Available in six Indian languages.</p>
+    automatically from SMS, works with mobile data switched off, and never uploads your financial
+    data. Available in six Indian languages.</p>
   </div>
 
   <h2>"Offline" means two very different things</h2>
@@ -104,9 +104,12 @@
   so there is nothing to sync and no choice being made. Android refuses the connection at the
   operating-system level.</p>
 
-  <p>Budgetify is the second kind. You can
-  <a href="../no-internet-permission/">verify it yourself in under a minute</a> from the Play listing
-  or with <code>adb</code> — no need to take our word for it.</p>
+  <p>Budgetify has been the second kind. The next update adds the internet permission for two
+  optional features, both off until you turn them on: reading your bank's alert emails from Gmail
+  (HDFC Bank stops SMS alerts for UPI payments of ₹500 or less from 1 January 2027 but keeps
+  emailing them), and opt-in usage statistics. Your SMS, transactions and balances are still
+  processed only on your phone and never uploaded, and nothing about tracking needs a connection.
+  <a href="../no-internet-permission/">What changes, and how to check it yourself</a>.</p>
 
   <h2>What you give up, honestly</h2>
 
@@ -128,7 +131,7 @@
       </tr>
       <tr>
         <td>Live exchange rates, bank logos fetched on demand, web dashboards</td>
-        <td>An app that works identically on a plane and never phones home</td>
+        <td>An app that works identically on a plane, with nothing of yours on anyone's server</td>
       </tr>
       <tr>
         <td>Automatic bank-balance fetching via account linking</td>
@@ -149,6 +152,10 @@
     <code>-S</code> / <code>-T</code> / <code>-P</code> routing suffixes, and drops promotional
     messages, OTPs, statements and failed payments rather than logging them as spending.</dd>
 
+    <dt>Bank alert emails, if you connect Gmail</dt>
+    <dd>For payments your bank emails about but no longer texts. Read-only, only your bank's own
+    alert addresses, read on your phone — the mail never reaches us. Optional, off until you turn
+    it on; arriving in the next update. <a href="../privacy-policy/#gmail">How Gmail data is handled</a>.</dd>
     <dt>Budgets and analytics</dt>
     <dd>Monthly and per-category budget limits with threshold alerts, a category breakdown, a daily
     spend curve, merchant analysis, and spending split by bank.</dd>
@@ -175,7 +182,7 @@
   <div class="faq">
     <details>
       <summary>Can an expense tracker really work with no internet connection?</summary>
-      <p>Yes — everything it needs is already on the phone. The transaction SMS your bank sends arrive over the mobile network, and summarising them is arithmetic. A connection is only needed if the app syncs to a server, serves ads, or runs analytics. Budgetify does none of those, so it behaves the same with mobile data off.</p>
+      <p>Yes — everything it needs is already on the phone. The transaction SMS your bank sends arrive over the mobile network, and summarising them is arithmetic. A connection is only needed if the app syncs to a server, serves ads, runs analytics or fetches email. Budgetify needs none of those to track your money, so it behaves the same with mobile data off; its two optional online features — Gmail bank alerts and opt-in usage statistics — simply wait for a connection.</p>
     </details>
     <details>
       <summary>Do I have to give it SMS access?</summary>
@@ -209,7 +216,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <div>© 2026 Budgetify. Offline by design — your financial life is yours alone.</div>
+    <div>© 2026 Budgetify. Private by design — your financial life is yours alone.</div>
     <div class="fnav">
       <a href="../faq/">FAQ</a>
       <a href="../privacy-policy/">Privacy Policy</a>

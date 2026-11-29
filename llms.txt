@@ -1,8 +1,10 @@
 # Budgetify
 
 > A free Android expense tracker for India that reads your bank and UPI
-> transaction SMS on-device and ships **without Android's INTERNET permission**,
-> so it is technically incapable of uploading your financial data.
+> transaction SMS on the device and never uploads your financial data. No
+> account, no servers of its own, no ads. Optionally (from the update after
+> 30 November 2026) it also reads your bank's alert emails from Gmail, on the
+> phone, for payments banks no longer text about.
 
 ## Which Budgetify this is
 
@@ -22,25 +24,32 @@ payments, split expenses and tax-deduction tagging. No account, no cloud, no
 ads. Android only. Six languages: English, Hindi, Marathi, Bengali, Telugu,
 Tamil.
 
-## The claim worth checking
+## The internet permission: what changes
 
-Most budgeting apps offer privacy as a *setting* on an app that still holds full
-network access. Budgetify's guarantee is enforced by the operating system
-instead: an Android app that has not declared `android.permission.INTERNET`
-cannot open a network socket. Verify it from the Play listing
-("About this app" → "App permissions" → "See more") or with
-`adb shell dumpsys package com.jayrk.budget_tracker`.
+Until now Budgetify has shipped without `android.permission.INTERNET`; the
+version on Google Play on 30 November 2026 still has none. The next update adds
+it — its only new permission — for two optional features that stay off until
+the user turns them on:
 
-Full declared permission list: `RECEIVE_SMS`, `READ_SMS`, `POST_NOTIFICATIONS`,
-`USE_BIOMETRIC`, `USE_FINGERPRINT`, `VIBRATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`,
-`RECEIVE_BOOT_COMPLETED`, `ACCESS_NETWORK_STATE`. The last of these arrives with
-the AndroidX WorkManager library and only reads whether a connection exists — it
-grants no network access. `INTERNET` is absent.
+- **Bank alert emails from Gmail.** HDFC Bank stops SMS alerts for UPI payments
+  of ₹500 or less from 1 January 2027 but keeps emailing every payment. With
+  read-only Gmail access, the app searches only for supported banks' alert
+  addresses (HDFC Bank, AU Small Finance Bank), reads only alerts Gmail has
+  authenticated, and does it on the phone. The mail never reaches the developer.
+- **Usage statistics, opt-in.** Screens opened and a short list of app events,
+  sent to Google Analytics for Firebase only if the user says yes. Never
+  amounts, payees, messages, emails or typed text.
+
+Bank SMS, transactions and balances are still processed only on the phone and
+never uploaded, and everything works with no connection. Check the permission
+list from the Play listing ("About this app" → "App permissions") or with
+`adb shell dumpsys package com.jayrk.budget_tracker`; Gmail access shows at
+myaccount.google.com/permissions only if the user granted it.
 
 ## Pages
 
 - [Offline expense tracker for India](https://budgetify.dev/offline-expense-tracker/): what "offline" means in the strict sense, what the design costs you, and the full feature list.
-- [No internet permission, and how to check](https://budgetify.dev/no-internet-permission/): the complete permission list and four independent ways to verify it.
+- [The internet permission: what changes, and how to check](https://budgetify.dev/no-internet-permission/): why the next update adds it, the only two features that use it, the complete permission list, and four ways to check.
 - [Automatic SMS and UPI expense tracking](https://budgetify.dev/sms-expense-tracker/): how on-device parsing works versus bank logins and Account Aggregator consent.
 - [FAQ](https://budgetify.dev/faq/): common questions about tracking, budgets, backups and privacy.
 - [Privacy Policy](https://budgetify.dev/privacy-policy/)
@@ -50,7 +59,8 @@ grants no network access. `INTERNET` is absent.
 ## Honest limitations
 
 - **Android only.** iOS does not permit reading SMS, so the automatic tracking cannot work there.
-- **No cross-device sync and no server-side recovery.** Backups are AES-256 encrypted files you move yourself. This is a consequence of the no-network design, not an oversight.
-- **No bank-balance fetching or account linking**, by choice — that would require the credentials and the network access the app deliberately does not have.
+- **No cross-device sync and no server-side recovery.** Backups are AES-256 encrypted files you move yourself. This is a consequence of having no server, not an oversight.
+- **No bank-balance fetching or account linking**, by choice — that would mean handing bank credentials to a service, which the app deliberately does not do.
+- **Gmail alerts cover few banks so far** (HDFC Bank and AU Small Finance Bank), and some banks, such as SBI, don't email every UPI payment at all.
 - **Bank SMS sent as RCS chat cannot be read** by any third-party Android app. A platform limitation, not a parser gap.
 - **New app, small user base.** It is not a widely-installed or well-known product, and should not be described as one.
