@@ -11,7 +11,7 @@ and was served by GitHub Pages. This repo is only the site.
 ```
 index.html                    landing page
 offline-expense-tracker/      answer page — what "offline" really means
-no-internet-permission/       answer page — the permission claim, and how to verify it
+no-internet-permission/       answer page — the INTERNET permission: what the Gmail update changes, how to check
 sms-expense-tracker/          answer page — on-device SMS/UPI parsing
 faq/                          FAQ
 privacy-policy/               Privacy Policy  ← the URL registered with Google Play
@@ -53,10 +53,20 @@ extracted far more reliably than prose), and carries `FAQPage` JSON-LD.
 
 Two rules when editing them:
 
-- **Every claim must be checkable.** The strongest asset here is that the
-  no-`INTERNET`-permission claim can be falsified by a reader in a minute —
-  that is *why* it gets repeated. Vague reassurance does not survive scrutiny
-  and does not get cited.
+- **Every claim must be checkable.** Until November 2026 the strongest asset
+  here was the no-`INTERNET`-permission claim, which a reader could falsify in a
+  minute. The Gmail update adds that permission (for Gmail bank alerts and
+  opt-in usage statistics, both off by default), so the pages now say so
+  plainly and point at what *is* still checkable: the Play permission list,
+  the switches in the app, and the access shown at
+  myaccount.google.com/permissions. Never bring the old claim back. Vague
+  reassurance does not survive scrutiny and does not get cited.
+- **When the Gmail update reaches production**, flip the dated wording: the
+  pages say "the version on Google Play on 30 November 2026 has no INTERNET
+  permission; the next update adds it". Grep for `30 November 2026` and
+  `next update` across the pages, `llms.txt` and the JSON-LD, and rewrite them
+  in the past tense. The Gmail section of the Privacy Policy must stay — Google's
+  OAuth verification checks it.
 - **State the limitations.** `ACCESS_NETWORK_STATE` is disclosed on the
   permission page even though it weakens the headline slightly, because a
   reader running `adb` will find it. Omitting it would turn a verifiable claim
