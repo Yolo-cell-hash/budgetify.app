@@ -40,7 +40,7 @@
   <p class="eyebrow">Budgetify</p>
   <h1>Privacy Policy</h1>
   <div class="divider"></div>
-  <p class="meta"><b>Effective date:</b> 30 November 2026<br>
+  <p class="meta"><b>Effective date:</b> 3 December 2026<br>
   <b>Applies to:</b> the Budgetify Android application ("Budgetify", "the app", "we", "us")</p>
 
   <h2>The short version</h2>
@@ -112,9 +112,11 @@
   <ul>
     <li><strong>What Budgetify asks Google for.</strong> Read-only access to your Gmail (the <code>gmail.readonly</code> permission). Google's screen describes this as reading your email, because Gmail offers no narrower permission that can search for and read a message. Budgetify never sends, deletes, labels or changes any email.</li>
     <li><strong>What it actually reads.</strong> Budgetify only searches your mailbox for messages from the email domains of the banks it supports (currently HDFC Bank and AU Small Finance Bank), and only reads the ones sent from those banks' alert addresses that Gmail has authenticated as genuinely from the bank. Other emails are never opened.</li>
+    <li><strong>No aggregated or anonymized data.</strong> Budgetify builds no aggregate, statistical or anonymized data from your Gmail. The only thing it derives from an email is the transaction that email describes, kept on your phone.</li>
     <li><strong>Where it happens.</strong> Your emails travel from Google directly to your phone and are read on your phone. Nothing from your mailbox is sent to us, to any other third party, or into usage statistics. No person reads your email.</li>
+    <li><strong>How it is protected.</strong> The app fetches the emails straight from Google's Gmail API over encrypted HTTPS, with no server of ours in between. The access token is issued and kept by Google Play services on your phone; Budgetify does not store it. What Budgetify keeps from an alert stays in its private app storage, which other apps cannot read, and you can lock the app behind your device's biometric lock (section 7).</li>
     <li><strong>What is kept.</strong> For each alert that describes a payment, Budgetify keeps the alert paragraph and the transaction details (amount, date, account or card digits, payee) in its private database on your phone, exactly as it keeps a bank SMS. It also remembers which emails it has already read, so it does not read them twice. Nothing else from your mailbox is stored.</li>
-    <li><strong>When.</strong> Right after you connect, when you tap Read now, and when you open the app if the last read is more than 15 minutes old.</li>
+    <li><strong>When.</strong> Right after you connect, when you tap Read now, when you open the app, and about every 30 minutes in the background while Gmail is connected and the phone is online, so that a payment found in an email can be shown to you as a notification like one from an SMS. A read is skipped if the last one was less than 15 minutes ago.</li>
     <li><strong>Stopping.</strong> Disconnect (Settings → SMS Scanning → Bank alert emails → Disconnect) withdraws Budgetify's access at Google straight away; you can also remove it at <a href="https://myaccount.google.com/permissions" rel="noopener" target="_blank">myaccount.google.com/permissions</a>. Transactions already read stay until you delete them.</li>
   </ul>
   <p><strong>Budgetify's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong> Data from your Gmail is used only to show you your own transactions in the app; it is never used for advertising, never sold, never used to train AI models, and never transferred to anyone.</p>
@@ -164,7 +166,7 @@
     <li>Delete individual transactions or other records at any time within the app.</li>
     <li>Clear the app's data from Android Settings to erase everything the app has stored.</li>
     <li><strong>Uninstalling Budgetify removes its on-device database.</strong> Any export or backup files you created yourself remain wherever you saved them until you delete them.</li>
-    <li>Bank alerts read from Gmail are kept on your phone like SMS. Disconnecting Gmail stops any further reading and withdraws the app's access at Google.</li>
+    <li>Bank alerts read from Gmail are kept on your phone like SMS until you delete them. Disconnecting Gmail stops any further reading, withdraws the app's access at Google, and erases the app's record of which emails it had read. Clearing the app's data or uninstalling it removes everything it read from Gmail.</li>
     <li>The install date described in section 8 lives in your own Google Drive backup. You can remove it by turning off backup in your phone's settings, or by deleting this device's backup from your Google account.</li>
   </ul>
   <p>Usage statistics, if you agreed to them, are kept by Google Analytics as described in section 3. To ask us to delete statistics already sent, write to the address below. For step-by-step instructions, see <a href="../data-deletion/">How to delete your data</a>.</p>
