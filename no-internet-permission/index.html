@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Budgetify and the Internet Permission — What Changes, and How To Check</title>
-<meta name="description" content="Budgetify shipped without Android's INTERNET permission. The next update adds it for two optional features, both off until you turn them on: bank alert emails read from Gmail on your phone, and opt-in usage statistics. Why, exactly what each sends, and how to check.">
+<meta name="description" content="Budgetify shipped without Android's INTERNET permission. The next update adds it for three optional features, all off until you turn them on: bank alert emails read from Gmail on your phone, encrypted backups to your own Google Drive, and opt-in usage statistics. Why, exactly what each sends, and how to check.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Budgetify">
 <meta property="og:title" content="Budgetify and the Internet Permission — What Changes, and How To Check">
-<meta property="og:description" content="Budgetify shipped without Android's INTERNET permission. The next update adds it for two optional features, both off until you turn them on: bank alert emails read from Gmail on your phone, and opt-in usage statistics. Why, exactly what each sends, and how to check.">
+<meta property="og:description" content="Budgetify shipped without Android's INTERNET permission. The next update adds it for three optional features, all off until you turn them on: bank alert emails read from Gmail on your phone, encrypted backups to your own Google Drive, and opt-in usage statistics. Why, exactly what each sends, and how to check.">
 <meta property="og:url" content="https://budgetify.dev/no-internet-permission/">
 <meta property="og:image" content="https://budgetify.dev/assets/icon.png?v=2">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Budgetify and the Internet Permission — What Changes, and How To Check">
-<meta name="twitter:description" content="Budgetify shipped without Android's INTERNET permission. The next update adds it for two optional features, both off until you turn them on: bank alert emails read from Gmail on your phone, and opt-in usage statistics. Why, exactly what each sends, and how to check.">
+<meta name="twitter:description" content="Budgetify shipped without Android's INTERNET permission. The next update adds it for three optional features, all off until you turn them on: bank alert emails read from Gmail on your phone, encrypted backups to your own Google Drive, and opt-in usage statistics. Why, exactly what each sends, and how to check.">
 <meta name="twitter:image" content="https://budgetify.dev/assets/icon.png?v=2">
 <link rel="canonical" href="https://budgetify.dev/no-internet-permission/">
 <link rel="icon" type="image/png" href="../assets/icon.png?v=2">
@@ -29,7 +29,7 @@
       "name": "Does Budgetify have the internet permission?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not in the version on Google Play on 30 November 2026. The next update adds android.permission.INTERNET, its only new permission, for two optional features that stay off until you turn them on: reading your bank's alert emails from Gmail on your phone, and usage statistics you agree to share. Bank SMS, transactions, balances and budgets are still processed and stored only on the phone and are never uploaded."
+        "text": "Not in the version on Google Play on 30 November 2026. The next update adds android.permission.INTERNET, its only new permission, for three optional features that stay off until you turn them on: reading your bank's alert emails from Gmail on your phone, encrypted daily backups to your own Google Drive, and usage statistics you agree to share. Bank SMS, transactions, balances and budgets are still processed and stored only on the phone; they leave it only inside an encrypted backup, if you turn that on."
       }
     },
     {
@@ -37,7 +37,7 @@
       "name": "Why does Budgetify need the internet permission now?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because banks are cutting SMS alerts. HDFC Bank stops SMS alerts for UPI payments of 500 rupees or less from 1 January 2027 but keeps emailing every payment. Reading those emails means fetching them from Gmail, which needs a network connection. The emails go from Google straight to the phone and are read there; they never reach Budgetify's developer. The second use is opt-in usage statistics, which never include amounts, payees, messages, emails or anything typed."
+        "text": "Because banks are cutting SMS alerts. HDFC Bank stops SMS alerts for UPI payments of 500 rupees or less from 1 January 2027 but keeps emailing every payment. Reading those emails means fetching them from Gmail, which needs a network connection. The emails go from Google straight to the phone and are read there; they never reach Budgetify's developer. The second use is opt-in usage statistics, which never include amounts, payees, messages, emails or anything typed. The third is automatic backup: if you turn it on, an encrypted backup goes to a Budgetify Backups folder in your own Google Drive once a day. Budgetify can see only the files it creates there, and Google cannot read the backups."
       }
     },
     {
@@ -45,7 +45,7 @@
       "name": "How can I check what Budgetify does with the internet permission?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On the Google Play listing, App permissions shows INTERNET as the one addition. In the app, Settings, Privacy and Security shows whether usage statistics are on, and Settings, SMS Scanning, Bank alert emails shows whether Gmail is connected and to which address. In your Google Account, myaccount.google.com/permissions lists Budgetify only if you granted it Gmail access, and lets you remove it. With developer tools, adb shell dumpsys package com.jayrk.budget_tracker lists every requested permission."
+        "text": "On the Google Play listing, App permissions shows INTERNET as the one addition. In the app, Settings, Privacy and Security shows whether usage statistics are on, and Settings, Automatic Scanning, Bank alert emails shows whether Gmail is connected and to which address, and Settings, Backup and Data shows whether automatic backup to Google Drive is on. In your Google Account, myaccount.google.com/permissions lists Budgetify only if you granted it Gmail or Drive access, and lets you remove it. With developer tools, adb shell dumpsys package com.jayrk.budget_tracker lists every requested permission."
       }
     },
     {
@@ -53,7 +53,7 @@
       "name": "Does the update change how my bank SMS are handled?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Bank SMS are still read and parsed on the phone against a built-in list of Indian bank sender IDs, stored only in the app's private database, and never uploaded, including in usage statistics. There is still no account, no server of Budgetify's own, and the app still works fully with no connection."
+        "text": "No. Bank SMS are still read and parsed on the phone against a built-in list of Indian bank sender IDs, stored only in the app's private database, and never sent to the developer, including in usage statistics. There is still no account, no server of Budgetify's own, and the app still works fully with no connection."
       }
     }
   ]
@@ -84,15 +84,15 @@
   <p class="lede">Until now Budgetify has shipped without Android's <code>INTERNET</code>
   permission, and this page argued that if the app ever wanted to send anything, it would have to
   add that permission first — publicly, on the Play listing. The next update does add it. Here is
-  exactly why, the only two things that use it, and how you can check both for yourself.</p>
+  exactly why, the only three things that use it, and how you can check each for yourself.</p>
 
   <div class="callout">
     <span class="pill">The short answer</span>
     <p>The version on Google Play on 30 November 2026 has no <code>INTERNET</code> permission. The
-    next update adds it — its only new permission — for <strong>two optional features, both off
-    until you turn them on</strong>: reading your bank's alert emails from Gmail, and usage
-    statistics. Your SMS, transactions and balances are still processed only on your phone and are
-    never uploaded.</p>
+    next update adds it — its only new permission — for <strong>three optional features, all off
+    until you turn them on</strong>: reading your bank's alert emails from Gmail, automatic
+    backup to your own Google Drive, and usage statistics. Your SMS, transactions and balances are still processed only on your phone, and they leave it
+    only inside an encrypted backup, if you turn that on.</p>
   </div>
 
   <h2>Why it is changing</h2>
@@ -110,6 +110,11 @@
   (which screens you open, which features you use) so we can see where people get stuck. Say no
   and nothing is sent.</p>
 
+  <p>The third is automatic backup. If you turn it on, the app saves the same encrypted backup you could save by
+  hand to a "Budgetify Backups" folder in your own Google Drive, once a day, and keeps the last 7. It asks
+  Google for access only to the files it creates itself. The backup is encrypted on your phone with your
+  passphrase before it leaves, so Google holds a file it cannot read, and it never passes through us.</p>
+
   <h2>Exactly what uses the network</h2>
 
   <table>
@@ -123,12 +128,17 @@
         <td>Those alert emails, read on your phone. Nothing reaches us</td>
       </tr>
       <tr>
+        <td><strong>Automatic backup</strong> (Google Drive) — only after you turn it on; turn off any time in Settings → Backup &amp; Data</td>
+        <td>To your own Google Drive: one encrypted backup a day, which Google cannot read</td>
+        <td>The names and dates of Budgetify's own backups there, so it can keep the newest 7. Nothing reaches us</td>
+      </tr>
+      <tr>
         <td><strong>Usage statistics</strong> — only if you said yes; switch off in Settings → Privacy &amp; Security</td>
         <td>To Google Analytics for Firebase: screens opened and a short list of app events — never amounts, payees, messages, emails or anything you type</td>
         <td>Nothing</td>
       </tr>
       <tr>
-        <td>Everything else — SMS, budgets, backups, exports — never uses the network</td>
+        <td>Everything else — SMS, budgets, backups you save yourself, exports — never uses the network</td>
         <td>Nothing</td>
         <td>Nothing</td>
       </tr>
@@ -136,13 +146,14 @@
   </table>
 
   <p>Full detail is in the <a href="../privacy-policy/">Privacy Policy</a>: section 3 for
-  statistics, <a href="../privacy-policy/#gmail">section 5</a> for Gmail.</p>
+  statistics, <a href="../privacy-policy/#gmail">section 5</a> for Gmail, and
+  <a href="../privacy-policy/#drive-backup">section 7</a> for Drive backup.</p>
 
   <h2>What does not change</h2>
   <ul>
     <li>No account, no sign-up, and no server of ours. We never receive your financial data.</li>
-    <li>Bank SMS are read and parsed on your phone and never uploaded — including in statistics.</li>
-    <li>Your data lives in the app's private storage; backups are AES-256 encrypted files you move yourself.</li>
+    <li>Bank SMS are read and parsed on your phone and never sent to us — including in statistics.</li>
+    <li>Your data lives in the app's private storage; every backup is an AES-256 encrypted file, whether you save it yourself or turn on automatic backup to your own Drive.</li>
     <li>Everything works with no connection at all. Gmail alerts simply catch up the next time you are online.</li>
   </ul>
 
@@ -165,13 +176,13 @@
     <li>
       <strong>In the app</strong>
       <em>Settings → Privacy &amp; Security</em> shows whether usage statistics are on.
-      <em>Settings → SMS Scanning → Bank alert emails</em> shows whether Gmail is connected, and to
-      which address.
+      <em>Settings → Automatic Scanning → Bank alert emails</em> shows whether Gmail is connected, and to
+      which address. <em>Settings → Backup &amp; Data</em> shows whether automatic backup to Google Drive is on.
     </li>
     <li>
       <strong>In your Google Account</strong>
       <a href="https://myaccount.google.com/permissions" rel="noopener" target="_blank">myaccount.google.com/permissions</a>
-      lists Budgetify only if you granted it Gmail access — and lets you remove that access.
+      lists Budgetify only if you granted it Gmail or Drive access — and lets you remove that access.
     </li>
     <li>
       <strong>With adb, if you have developer tools</strong>
@@ -182,7 +193,7 @@
 
   <h2>The complete permission list</h2>
 
-  <p>Every permission in the release build that adds Gmail alerts, and why it is there. This is
+  <p>Every permission in the release build that adds Gmail alerts and Drive backup, and why it is there. This is
   the full list, not a selection:</p>
 
   <table>
@@ -196,7 +207,7 @@
       <tr><td><code>VIBRATE</code></td><td>Haptic feedback</td></tr>
       <tr><td><code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, <code>RECEIVE_BOOT_COMPLETED</code></td><td>Scheduled background scans, so a message that arrives while the app is closed still gets read</td></tr>
       <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>Pulled in by the AndroidX WorkManager library. Reads <em>whether</em> a connection exists</td></tr>
-      <tr><td><code>INTERNET</code> — <strong>new in this update</strong></td><td>Only the two optional features above: Gmail bank alerts and usage statistics</td></tr>
+      <tr><td><code>INTERNET</code> — <strong>new in this update</strong></td><td>Only the three optional features above: Gmail bank alerts, Drive backup and usage statistics</td></tr>
       <tr><td><code>com.android.vending.BILLING</code></td><td>Purchases of the optional paid upgrade, handled entirely by Google Play</td></tr>
       <tr><td><code>READ_EXTERNAL_STORAGE</code> (Android 12 and older only)</td><td>Carried by the system file picker, used only to let you choose a backup or statement file</td></tr>
       <tr><td><code>…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></td><td>Declared by AndroidX so that only Budgetify itself can trigger its own internal receivers</td></tr>

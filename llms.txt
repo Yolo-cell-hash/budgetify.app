@@ -28,23 +28,27 @@ Tamil.
 
 Until now Budgetify has shipped without `android.permission.INTERNET`; the
 version on Google Play on 30 November 2026 still has none. The next update adds
-it — its only new permission — for two optional features that stay off until
+it — its only new permission — for three optional features that stay off until
 the user turns them on:
 
 - **Bank alert emails from Gmail.** HDFC Bank stops SMS alerts for UPI payments
   of ₹500 or less from 1 January 2027 but keeps emailing every payment. With
   read-only Gmail access, the app searches only for supported banks' alert
-  addresses (HDFC Bank, AU Small Finance Bank), reads only alerts Gmail has
+  addresses (12 Indian banks including HDFC, ICICI, SBI and Axis; 8 US banks), reads only alerts Gmail has
   authenticated, and does it on the phone. The mail never reaches the developer.
 - **Usage statistics, opt-in.** Screens opened and a short list of app events,
   sent to Google Analytics for Firebase only if the user says yes. Never
   amounts, payees, messages, emails or typed text.
+- **Automatic backup to Google Drive.** Once a day, an encrypted backup goes to
+  a "Budgetify Backups" folder in the user's own Drive, keeping the newest 7.
+  The app asks only for drive.file (the files it creates), and Google cannot
+  read the backups.
 
 Bank SMS, transactions and balances are still processed only on the phone and
-never uploaded, and everything works with no connection. Check the permission
+never sent to the developer, and everything works with no connection. Check the permission
 list from the Play listing ("About this app" → "App permissions") or with
 `adb shell dumpsys package com.jayrk.budget_tracker`; Gmail access shows at
-myaccount.google.com/permissions only if the user granted it.
+myaccount.google.com/permissions only if the user granted Gmail or Drive access.
 
 ## Pages
 
@@ -59,8 +63,8 @@ myaccount.google.com/permissions only if the user granted it.
 ## Honest limitations
 
 - **Android only.** iOS does not permit reading SMS, so the automatic tracking cannot work there.
-- **No cross-device sync and no server-side recovery.** Backups are AES-256 encrypted files you move yourself. This is a consequence of having no server, not an oversight.
+- **No cross-device sync and no server-side recovery.** Backups are AES-256 encrypted files you move yourself, or a daily encrypted copy in your own Google Drive if you turn that on. This is a consequence of having no server, not an oversight.
 - **No bank-balance fetching or account linking**, by choice — that would mean handing bank credentials to a service, which the app deliberately does not do.
-- **Gmail alerts cover few banks so far** (HDFC Bank and AU Small Finance Bank), and some banks, such as SBI, don't email every UPI payment at all.
+- **Gmail alerts cover a limited list of banks** (12 in India, 8 in the US), and some banks, such as SBI, don't email every UPI payment at all.
 - **Bank SMS sent as RCS chat cannot be read** by any third-party Android app. A platform limitation, not a parser gap.
 - **New app, small user base.** It is not a widely-installed or well-known product, and should not be described as one.

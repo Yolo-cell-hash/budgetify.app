@@ -40,28 +40,29 @@
   <p class="eyebrow">Budgetify</p>
   <h1>Privacy Policy</h1>
   <div class="divider"></div>
-  <p class="meta"><b>Effective date:</b> 3 December 2026<br>
+  <p class="meta"><b>Effective date:</b> 7 December 2026<br>
   <b>Applies to:</b> the Budgetify Android application ("Budgetify", "the app", "we", "us")</p>
 
   <h2>The short version</h2>
   <p class="lede">Budgetify is a personal budgeting app that runs on your phone. It has <strong>no servers of ours, no accounts and no advertising</strong>. Everything Budgetify learns about your money — transactions, messages, balances, budgets — <strong>stays on your device</strong>, under your control.</p>
   <p>There is one thing the app can send, and only if you say yes: <strong>usage statistics</strong> through Google Analytics for Firebase — which screens you open and which features you use. They never include amounts, payees, messages, emails, or anything you type. If you say no, nothing is sent. You can change your answer at any time in Settings → Privacy &amp; Security.</p>
   <p>If you choose to <strong>connect Gmail</strong>, the app also fetches your bank's transaction alert emails from Google to your phone and reads them there, so payments your bank no longer texts you about are still tracked. Your mail goes from Google to your phone only; it never reaches us.</p>
-  <blockquote><p><strong>In one line:</strong> your money data never leaves your phone unless <em>you</em> choose to export or share it.</p></blockquote>
+  <p>If you turn on <strong>automatic backup</strong>, the app saves an encrypted backup to your own Google Drive once a day. It is locked with a passphrase only you know, so Google cannot read it, and it never reaches us.</p>
+  <blockquote><p><strong>In one line:</strong> your money data never leaves your phone unless <em>you</em> choose to export, share or back it up, and a backup is always encrypted.</p></blockquote>
 
   <div class="callout">
     <span class="pill">What's changing</span>
-    <p>The version of Budgetify on Google Play on 30 November 2026 requests no internet permission and sends nothing anywhere. The next update adds the internet permission for <strong>two optional features, both off until you turn them on</strong>: reading your bank's alert emails from Gmail (<a href="#gmail">section 5</a>) and usage statistics (<a href="#usage-statistics">section 3</a>). This policy already covers both. Nothing else about how the app treats your data changes.</p>
+    <p>The version of Budgetify on Google Play on 30 November 2026 requests no internet permission and sends nothing anywhere. The next update adds the internet permission for <strong>three optional features, all off until you turn them on</strong>: reading your bank's alert emails from Gmail (<a href="#gmail">section 5</a>), automatic backup to your own Google Drive (<a href="#drive-backup">section 7</a>) and usage statistics (<a href="#usage-statistics">section 3</a>). This policy already covers all three. Nothing else about how the app treats your data changes.</p>
   </div>
 
   <h2><span class="num">1.</span>Privacy by architecture</h2>
   <p>Budgetify keeps your financial data on your device by design:</p>
   <ul>
-    <li>Your transactions, messages and balances are read, stored and analysed <strong>on your phone</strong>. No part of the app uploads them.</li>
+    <li>Your transactions, messages and balances are read, stored and analysed <strong>on your phone</strong>. No part of the app uploads them, except inside the encrypted backup you can choose to save to your own Google Drive (section 7), which Google cannot read.</li>
     <li>There is no backend of ours that receives your data, because there is no backend at all.</li>
     <li>No login, no cloud sync, no user profile on our side. We never see your financial data.</li>
   </ul>
-  <p>Budgetify was built without the Android <code>INTERNET</code> permission. From the update described above, the app requests it, for two reasons, each only with your say-so: to send the usage statistics described in section 3 once you agree to them, and to fetch your bank's alert emails from Gmail once you connect it (section 5). Until you turn one of these on, the app sends nothing.</p>
+  <p>Budgetify was built without the Android <code>INTERNET</code> permission. From the update described above, the app requests it, for three reasons, each only with your say-so: to send the usage statistics described in section 3 once you agree to them, to fetch your bank's alert emails from Gmail once you connect it (section 5), and to save encrypted backups to your own Google Drive once you turn automatic backup on (section 7). Until you turn one of these on, the app sends nothing.</p>
   <p>Your use of the app is also subject to our <a href="../terms-of-use/">Terms of Use</a>, which explain, among other things, that Budgetify is a personal budgeting tool and <strong>not financial advice</strong>.</p>
 
   <h2><span class="num">2.</span>Information Budgetify works with</h2>
@@ -82,7 +83,7 @@
       <tr><td>App preferences</td><td>Theme, language, scan frequency, app-lock and privacy settings.</td></tr>
     </tbody>
   </table>
-  <p>Budgetify does <strong>not</strong> collect your name, email, phone number, contacts, location, or device advertising ID.</p>
+  <p>Budgetify does <strong>not</strong> collect your name, email, phone number, contacts, location, or device advertising ID. (If you connect Gmail or turn on Drive backup, the app shows that Google account's address in Settings; it stays on your phone.)</p>
 
   <h2 id="usage-statistics"><span class="num">3.</span>Usage statistics (only if you agree)</h2>
   <p>Budgetify asks you once whether you want to share usage statistics. Nothing is collected before you answer, and closing the question without answering counts as no.</p>
@@ -103,21 +104,21 @@
     <li><strong>Purpose limitation.</strong> SMS access is used for <strong>one purpose only</strong>: to identify bank and financial transaction messages and extract the amount, date, merchant/payee, and account so they can become entries in your ledger.</li>
     <li><strong>On-device processing.</strong> Every message is read and parsed <strong>on your phone</strong>. The parsing logic runs locally; no message is ever sent off the device for analysis.</li>
     <li><strong>Selective storage.</strong> Budgetify focuses on transactional messages from banks and payment services. The relevant message text is stored <strong>only</strong> in the app's private, on-device database so it can power features like re-tagging and duplicate detection.</li>
-    <li><strong>No transmission, ever.</strong> Message content is never uploaded, shared, or transmitted by the app — including in usage statistics.</li>
+    <li><strong>No transmission, ever.</strong> Message content is never sent to us or to anyone else, and never included in usage statistics. It leaves your phone only inside an encrypted backup: one you save yourself, or the daily one you can choose to send to your own Google Drive (section 7).</li>
     <li><strong>Your choice.</strong> Automatic SMS tracking is a convenience you can decline. You may deny the SMS permission (or revoke it in Android Settings) and continue using Budgetify by entering transactions manually.</li>
   </ul>
 
   <h2 id="gmail"><span class="num">5.</span>Bank alert emails from Gmail (only if you connect it)</h2>
-  <p>Some banks no longer send an SMS for every payment — HDFC Bank stops SMS alerts for UPI payments of ₹500 or less from 1 January 2027 — but still email each one. If you choose to connect Gmail (Settings → SMS Scanning → Bank alert emails), Budgetify reads those emails instead. It is entirely optional.</p>
+  <p>Some banks no longer send an SMS for every payment — HDFC Bank stops SMS alerts for UPI payments of ₹500 or less from 1 January 2027 — but still email each one. If you choose to connect Gmail (Settings → Automatic Scanning → Bank alert emails), Budgetify reads those emails instead. It is entirely optional.</p>
   <ul>
     <li><strong>What Budgetify asks Google for.</strong> Read-only access to your Gmail (the <code>gmail.readonly</code> permission). Google's screen describes this as reading your email, because Gmail offers no narrower permission that can search for and read a message. Budgetify never sends, deletes, labels or changes any email.</li>
-    <li><strong>What it actually reads.</strong> Budgetify only searches your mailbox for messages from the email domains of the banks it supports (currently HDFC Bank and AU Small Finance Bank), and only reads the ones sent from those banks' alert addresses that Gmail has authenticated as genuinely from the bank. Other emails are never opened.</li>
+    <li><strong>What it actually reads.</strong> Budgetify only searches your mailbox for messages from the email domains of the banks it supports (currently HDFC Bank, ICICI Bank, State Bank of India and SBI Card, Axis Bank, Kotak Mahindra Bank, IndusInd Bank, YES Bank, IDFC FIRST Bank, AU Small Finance Bank, Saraswat Co-operative Bank and NKGSB Co-operative Bank in India; Chase, Bank of America, Wells Fargo, Citi, Capital One, Discover, American Express and U.S. Bank in the US; only the banks for the currency your books are kept in), and only reads the ones sent from those banks' alert addresses that Gmail has authenticated as genuinely from the bank. Other emails are never opened.</li>
     <li><strong>No aggregated or anonymized data.</strong> Budgetify builds no aggregate, statistical or anonymized data from your Gmail. The only thing it derives from an email is the transaction that email describes, kept on your phone.</li>
     <li><strong>Where it happens.</strong> Your emails travel from Google directly to your phone and are read on your phone. Nothing from your mailbox is sent to us, to any other third party, or into usage statistics. No person reads your email.</li>
     <li><strong>How it is protected.</strong> The app fetches the emails straight from Google's Gmail API over encrypted HTTPS, with no server of ours in between. The access token is issued and kept by Google Play services on your phone; Budgetify does not store it. What Budgetify keeps from an alert stays in its private app storage, which other apps cannot read, and you can lock the app behind your device's biometric lock (section 7).</li>
-    <li><strong>What is kept.</strong> For each alert that describes a payment, Budgetify keeps the alert paragraph and the transaction details (amount, date, account or card digits, payee) in its private database on your phone, exactly as it keeps a bank SMS. It also remembers which emails it has already read, so it does not read them twice. Nothing else from your mailbox is stored.</li>
+    <li><strong>What is kept.</strong> For each alert that describes a payment, Budgetify keeps the alert paragraph and the transaction details (amount, date, account or card digits, payee) in its private database on your phone, exactly as it keeps a bank SMS. It also remembers which emails it has already read, so it does not read them twice, and the address of the connected account, to show you which mailbox it reads. Nothing else from your mailbox is stored.</li>
     <li><strong>When.</strong> Right after you connect, when you tap Read now, when you open the app, and about every 30 minutes in the background while Gmail is connected and the phone is online, so that a payment found in an email can be shown to you as a notification like one from an SMS. A read is skipped if the last one was less than 15 minutes ago.</li>
-    <li><strong>Stopping.</strong> Disconnect (Settings → SMS Scanning → Bank alert emails → Disconnect) withdraws Budgetify's access at Google straight away; you can also remove it at <a href="https://myaccount.google.com/permissions" rel="noopener" target="_blank">myaccount.google.com/permissions</a>. Transactions already read stay until you delete them.</li>
+    <li><strong>Stopping.</strong> Disconnect (Settings → Automatic Scanning → Bank alert emails → Disconnect) withdraws Budgetify's access at Google straight away; you can also remove it at <a href="https://myaccount.google.com/permissions" rel="noopener" target="_blank">myaccount.google.com/permissions</a>. Transactions already read stay until you delete them. Google keeps one grant per app, so withdrawing it this way also pauses automatic backup to Google Drive (section 7) until you reconnect Drive.</li>
   </ul>
   <p><strong>Budgetify's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong> Data from your Gmail is used only to show you your own transactions in the app; it is never used for advertising, never sold, never used to train AI models, and never transferred to anyone.</p>
 
@@ -128,7 +129,7 @@
       <tr><td><code>RECEIVE_SMS</code>, <code>READ_SMS</code></td><td>Detect bank transaction messages automatically (section 4). Optional — you can use the app without it.</td></tr>
       <tr><td><code>POST_NOTIFICATIONS</code></td><td>Show on-device alerts: new-transaction prompts, budget threshold warnings, and bill/reminder notices.</td></tr>
       <tr><td><code>USE_BIOMETRIC</code></td><td>Let you lock the app behind your device's fingerprint/face unlock, if you enable it.</td></tr>
-      <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>From the update described above: send usage statistics, only if you agree to them (section 3), and fetch your bank's alert emails from Gmail, only if you connect it (section 5).</td></tr>
+      <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>From the update described above: send usage statistics, only if you agree to them (section 3); fetch your bank's alert emails from Gmail, only if you connect it (section 5); and save encrypted backups to your Google Drive, only if you turn automatic backup on (section 7).</td></tr>
     </tbody>
   </table>
   <p>When you export data or create a backup, the file is saved through Android's own system file picker, so Budgetify needs no permission to write to your device storage. (On Android 12 and older, that picker component carries a legacy read permission used only to let you choose a file — the app never browses, scans, or reads your other files.)</p>
@@ -137,13 +138,14 @@
   <h2><span class="num">7.</span>How your data is stored and protected</h2>
   <ul>
     <li><strong>Local, private storage.</strong> Your data lives in a database inside Budgetify's private app storage on your device.</li>
-    <li><strong>Encrypted backups.</strong> When you create a backup, it is encrypted with <strong>AES-256</strong>. The encryption key is derived from a passphrase that only you know, combined with a key built into the app. We never see your passphrase, it is never sent anywhere, and it is not stored or recoverable — if you lose it, the backup cannot be opened, by us or anyone else. You decide where the backup file is saved.</li>
+    <li><strong>Encrypted backups.</strong> When you create a backup, it is encrypted with <strong>AES-256</strong>. The encryption key is derived from a passphrase that only you know, combined with a key built into the app. We never see your passphrase, it is never sent anywhere, and it is not recoverable — if you lose it, the backup cannot be opened, by us or anyone else. You decide where the backup file is saved.</li>
+    <li id="drive-backup"><strong>Automatic backup to Google Drive (only if you turn it on).</strong> In Settings → Backup &amp; Data you can have Budgetify save the same encrypted backup to your own Google Drive once a day, into a folder called "Budgetify Backups"; the newest 7 are kept and older ones are removed. Budgetify asks Google only for the <code>drive.file</code> permission, which lets it see and change the files it creates itself and nothing else in your Drive. It uses that access only to create the folder, upload each backup, list its own backups there by name and date, and remove the ones beyond the newest 7. It also asks Drive which Google account the backups go to, so Settings can show you that address; the address stays on your phone. The backups are encrypted on your phone before they are uploaded, so Google holds files it cannot read, and they go from your phone to your Drive with no server of ours in between. Because the backup runs on its own, Budgetify keeps your passphrase on your phone in Android's secure, hardware-backed storage, where other apps cannot read it; it is never included in a backup and never sent anywhere. Turning automatic backup off stops it and erases that kept passphrase; backups already in your Drive stay there until you delete them.</li>
     <li><strong>App lock.</strong> You can optionally protect the app with your device's biometric lock.</li>
     <li><strong>Privacy Mode.</strong> You can hide all amounts in the interface with a single toggle, so nothing sensitive is visible to someone glancing at your screen.</li>
   </ul>
 
   <h2><span class="num">8.</span>When data leaves your device</h2>
-  <p>Budgetify never moves your financial data on its own. Some features let <strong>you</strong> deliberately take data out of the app, and there are a few small, automatic exceptions. All of it is set out here:</p>
+  <p>Budgetify never moves your financial data unless you ask it to. Some features let <strong>you</strong> deliberately take data out of the app, one of them on a schedule you turned on, and there are a few small, automatic exceptions. All of it is set out here:</p>
   <ul>
     <li><strong>Usage statistics — only if you said yes</strong> (section 3). No financial data is ever part of them.</li>
     <li><strong>Gmail requests — only if you connected Gmail</strong> (section 5). The app's requests to Google carry the search for bank alert senders and a date; your mail comes in, nothing of yours goes out.</li>
@@ -151,11 +153,12 @@
     <li><strong>Exporting.</strong> You can export your transactions to Excel, CSV, PDF, or text. Android's system file picker asks where you want to save it. From that point, the file is under your control, like any other file on your phone.</li>
     <li><strong>Sharing.</strong> Summaries, your profile card, and exports can be shared through Android's standard share sheet. When you share, you pick the destination app, which is governed by <em>its</em> privacy policy. By default, shareable summaries emphasise percentages rather than exact amounts.</li>
     <li><strong>Backups.</strong> An encrypted backup file goes wherever you choose to save it.</li>
+    <li><strong>Automatic backup to Google Drive — only if you turned it on</strong> (section 7). Once a day, an encrypted backup goes from your phone to your own Google Drive. It is encrypted before it leaves, Google cannot read it, and it never reaches us.</li>
   </ul>
   <p>Apart from those, data leaves only because you asked it to, to a destination you picked.</p>
 
   <h2><span class="num">9.</span>Third-party services</h2>
-  <p>Budgetify uses two Google services, each only if you choose it: <strong>Google Analytics for Firebase</strong>, which receives the usage statistics in section 3 if you agree to them; and the <strong>Gmail API</strong>, from which the app fetches your bank's alert emails if you connect Gmail (section 5) — Google already holds that mail, and the app sends it nothing but the search. Budgetify does <strong>not</strong> embed advertising networks, crash-tracking services, social-media trackers, or any other component that collects or transmits your data.</p>
+  <p>Budgetify uses three Google services, each only if you choose it: <strong>Google Analytics for Firebase</strong>, which receives the usage statistics in section 3 if you agree to them; the <strong>Gmail API</strong>, from which the app fetches your bank's alert emails if you connect Gmail (section 5) — Google already holds that mail, and the app sends it nothing but the search; and the <strong>Google Drive API</strong>, to which the app uploads your encrypted backups if you turn automatic backup on (section 7) — they are stored in your own Drive, and Google cannot read them. Budgetify does <strong>not</strong> embed advertising networks, crash-tracking services, social-media trackers, or any other component that collects or transmits your data.</p>
 
   <h2><span class="num">10.</span>Payments and subscriptions</h2>
   <p>Budgetify does not process payments itself and never sees your payment details. Any purchase is handled <strong>entirely by Google Play</strong>. The app receives only your entitlement status — whether a subscription is currently active — and never your card number, UPI ID, bank details, or billing address. Google's handling of a purchase is governed by <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google's Privacy Policy</a>.</p>
@@ -168,6 +171,7 @@
     <li><strong>Uninstalling Budgetify removes its on-device database.</strong> Any export or backup files you created yourself remain wherever you saved them until you delete them.</li>
     <li>Bank alerts read from Gmail are kept on your phone like SMS until you delete them. Disconnecting Gmail stops any further reading, withdraws the app's access at Google, and erases the app's record of which emails it had read. Clearing the app's data or uninstalling it removes everything it read from Gmail.</li>
     <li>The install date described in section 8 lives in your own Google Drive backup. You can remove it by turning off backup in your phone's settings, or by deleting this device's backup from your Google account.</li>
+    <li>Automatic backups in your Google Drive are yours: the app keeps only the newest 7, and you can delete any of them, or the whole "Budgetify Backups" folder, in Google Drive at any time. Turning automatic backup off leaves them where they are.</li>
   </ul>
   <p>Usage statistics, if you agreed to them, are kept by Google Analytics as described in section 3. To ask us to delete statistics already sent, write to the address below. For step-by-step instructions, see <a href="../data-deletion/">How to delete your data</a>.</p>
 
@@ -175,10 +179,10 @@
   <p>Budgetify is a general-purpose personal-finance tool intended for a general audience and is not directed at children. It does not knowingly gather information from children.</p>
 
   <h2><span class="num">13.</span>Your rights and control</h2>
-  <p>Data-protection laws such as India's <strong>Digital Personal Data Protection Act, 2023</strong> and the EU <strong>General Data Protection Regulation (GDPR)</strong> grant rights to access, correct, delete, and port your personal data, and to withdraw consent. Your financial data never leaves your device, so you already have complete, direct, and exclusive access to it — to view, edit, export, or delete at will. Consent to usage statistics can be withdrawn at any time in Settings → Privacy &amp; Security, as easily as it was given, and Gmail access can be withdrawn with Disconnect. For anything else, contact us below.</p>
+  <p>Data-protection laws such as India's <strong>Digital Personal Data Protection Act, 2023</strong> and the EU <strong>General Data Protection Regulation (GDPR)</strong> grant rights to access, correct, delete, and port your personal data, and to withdraw consent. Your financial data never leaves your device, so you already have complete, direct, and exclusive access to it — to view, edit, export, or delete at will. Consent to usage statistics can be withdrawn at any time in Settings → Privacy &amp; Security, as easily as it was given, Gmail access can be withdrawn with Disconnect, and automatic backup can be turned off in Settings → Backup &amp; Data. For anything else, contact us below.</p>
 
   <h2><span class="num">14.</span>Changes to this policy</h2>
-  <p>If we update this policy, we will revise the "Effective date" above and publish the new version at this address. Any change in what the app sends or reads is explained inside the app before it takes effect — as with the two optional features in this version, which stay off until you turn them on.</p>
+  <p>If we update this policy, we will revise the "Effective date" above and publish the new version at this address. Any change in what the app sends or reads is explained inside the app before it takes effect — as with the three optional features in this version, which stay off until you turn them on.</p>
 
   <h2><span class="num">15.</span>Contact</h2>
   <p>If you have any questions about this policy or Budgetify's privacy practices, contact:</p>
