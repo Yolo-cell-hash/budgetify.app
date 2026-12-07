@@ -53,7 +53,7 @@ myaccount.google.com/permissions only if the user granted Gmail or Drive access.
 ## Pages
 
 - [Offline expense tracker for India](https://budgetify.dev/offline-expense-tracker/): what "offline" means in the strict sense, what the design costs you, and the full feature list.
-- [The internet permission: what changes, and how to check](https://budgetify.dev/no-internet-permission/): why the next update adds it, the only two features that use it, the complete permission list, and four ways to check.
+- [The internet permission: what changes, and how to check](https://budgetify.dev/no-internet-permission/): why the next update adds it, the only three features that use it, the complete permission list, and four ways to check.
 - [Automatic SMS and UPI expense tracking](https://budgetify.dev/sms-expense-tracker/): how on-device parsing works versus bank logins and Account Aggregator consent.
 - [FAQ](https://budgetify.dev/faq/): common questions about tracking, budgets, backups and privacy.
 - [Privacy Policy](https://budgetify.dev/privacy-policy/)
