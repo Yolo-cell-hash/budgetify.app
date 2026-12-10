@@ -36,8 +36,10 @@ the user turns them on:
   read-only Gmail access, the app searches only for supported banks' alert
   addresses (12 Indian banks including HDFC, ICICI, SBI and Axis; 8 US banks), reads only alerts Gmail has
   authenticated, and does it on the phone. The mail never reaches the developer.
-- **Usage statistics, opt-in.** Screens opened and a short list of app events,
-  sent to Google Analytics for Firebase only if the user says yes. Never
+- **Usage statistics, opt-in.** Screens opened, a short list of app events, and
+  how the app's own features are set up (streak length, royals owned, theme,
+  language, free/trial/Plus), sent to Google Analytics for Firebase only if the
+  user says yes. Never
   amounts, payees, messages, emails or typed text.
 - **Automatic backup to Google Drive.** Once a day, an encrypted backup goes to
   a "Budgetify Backups" folder in the user's own Drive, keeping the newest 7.
