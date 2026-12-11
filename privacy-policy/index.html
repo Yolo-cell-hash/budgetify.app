@@ -51,8 +51,8 @@
   <blockquote><p><strong>In one line:</strong> your money data never leaves your phone unless <em>you</em> choose to export, share or back it up, and a backup is always encrypted.</p></blockquote>
 
   <div class="callout">
-    <span class="pill">What's changing</span>
-    <p>The version of Budgetify on Google Play on 30 November 2026 requests no internet permission and sends nothing anywhere. The next update adds the internet permission for <strong>three optional features, all off until you turn them on</strong>: reading your bank's alert emails from Gmail (<a href="#gmail">section 5</a>), automatic backup to your own Google Drive (<a href="#drive-backup">section 7</a>) and usage statistics (<a href="#usage-statistics">section 3</a>). This policy already covers all three. Nothing else about how the app treats your data changes.</p>
+    <span class="pill">The internet permission</span>
+    <p>Since version 1.89.24, on Google Play from 10 December 2026, Budgetify requests the internet permission, for <strong>three optional features, all off until you turn them on</strong>: usage statistics (<a href="#usage-statistics">section 3</a>), which are in the current version, and reading your bank's alert emails from Gmail (<a href="#gmail">section 5</a>) and automatic backup to your own Google Drive (<a href="#drive-backup">section 7</a>), which arrive in a later update. This policy already covers all three. Nothing else about how the app treats your data changes.</p>
   </div>
 
   <h2><span class="num">1.</span>Privacy by architecture</h2>
@@ -62,7 +62,7 @@
     <li>There is no backend of ours that receives your data, because there is no backend at all.</li>
     <li>No login, no cloud sync, no user profile on our side. We never see your financial data.</li>
   </ul>
-  <p>Budgetify was built without the Android <code>INTERNET</code> permission. From the update described above, the app requests it, for three reasons, each only with your say-so: to send the usage statistics described in section 3 once you agree to them, to fetch your bank's alert emails from Gmail once you connect it (section 5), and to save encrypted backups to your own Google Drive once you turn automatic backup on (section 7). Until you turn one of these on, the app sends nothing.</p>
+  <p>Budgetify was built without the Android <code>INTERNET</code> permission. Since version 1.89.24 (see the note at the top), the app requests it, for three reasons, each only with your say-so: to send the usage statistics described in section 3 once you agree to them, to fetch your bank's alert emails from Gmail once you connect it (section 5), and to save encrypted backups to your own Google Drive once you turn automatic backup on (section 7). Until you turn one of these on, the app sends nothing.</p>
   <p>Your use of the app is also subject to our <a href="../terms-of-use/">Terms of Use</a>, which explain, among other things, that Budgetify is a personal budgeting tool and <strong>not financial advice</strong>.</p>
 
   <h2><span class="num">2.</span>Information Budgetify works with</h2>
@@ -130,7 +130,7 @@
       <tr><td><code>RECEIVE_SMS</code>, <code>READ_SMS</code></td><td>Detect bank transaction messages automatically (section 4). Optional — you can use the app without it.</td></tr>
       <tr><td><code>POST_NOTIFICATIONS</code></td><td>Show on-device alerts: new-transaction prompts, budget threshold warnings, and bill/reminder notices.</td></tr>
       <tr><td><code>USE_BIOMETRIC</code></td><td>Let you lock the app behind your device's fingerprint/face unlock, if you enable it.</td></tr>
-      <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>From the update described above: send usage statistics, only if you agree to them (section 3); fetch your bank's alert emails from Gmail, only if you connect it (section 5); and save encrypted backups to your Google Drive, only if you turn automatic backup on (section 7).</td></tr>
+      <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Since version 1.89.24 (see the note at the top): send usage statistics, only if you agree to them (section 3); fetch your bank's alert emails from Gmail, only if you connect it (section 5); and save encrypted backups to your Google Drive, only if you turn automatic backup on (section 7).</td></tr>
     </tbody>
   </table>
   <p>When you export data or create a backup, the file is saved through Android's own system file picker, so Budgetify needs no permission to write to your device storage. (On Android 12 and older, that picker component carries a legacy read permission used only to let you choose a file — the app never browses, scans, or reads your other files.)</p>
@@ -183,7 +183,7 @@
   <p>Data-protection laws such as India's <strong>Digital Personal Data Protection Act, 2023</strong> and the EU <strong>General Data Protection Regulation (GDPR)</strong> grant rights to access, correct, delete, and port your personal data, and to withdraw consent. Your financial data never leaves your device, so you already have complete, direct, and exclusive access to it — to view, edit, export, or delete at will. Consent to usage statistics can be withdrawn at any time in Settings → Privacy &amp; Security, as easily as it was given, Gmail access can be withdrawn with Disconnect, and automatic backup can be turned off in Settings → Backup &amp; Data. For anything else, contact us below.</p>
 
   <h2><span class="num">14.</span>Changes to this policy</h2>
-  <p>If we update this policy, we will revise the "Effective date" above and publish the new version at this address. Any change in what the app sends or reads is explained inside the app before it takes effect — as with the three optional features in this version, which stay off until you turn them on.</p>
+  <p>If we update this policy, we will revise the "Effective date" above and publish the new version at this address. Any change in what the app sends or reads is explained inside the app before it takes effect — as with the three optional features described here, which stay off until you turn them on.</p>
 
   <h2><span class="num">15.</span>Contact</h2>
   <p>If you have any questions about this policy or Budgetify's privacy practices, contact:</p>

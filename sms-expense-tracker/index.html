@@ -37,7 +37,7 @@
       "name": "Is it safe to give an expense tracker SMS permission?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on what the app is able to send. SMS permission is broad, so the question to ask is not only whether the app promises to behave, but what leaves the phone at all. Budgetify parses messages on the device and never sends them to us or anyone else. Until now it shipped with no INTERNET permission at all; the next update adds it for three optional features, all off until you turn them on: reading bank alert emails from Gmail, automatic backup to your own Google Drive, encrypted on the phone before it leaves, and usage statistics whose events are built to carry only counts, yes/no values and fixed choices, never message text."
+        "text": "It depends on what the app is able to send. SMS permission is broad, so the question to ask is not only whether the app promises to behave, but what leaves the phone at all. Budgetify parses messages on the device and never sends them to us or anyone else. It shipped with no INTERNET permission at all until version 1.89.24 (December 2026), which added it for optional features, all off until you turn them on: usage statistics, whose events are built to carry only counts, yes/no values and fixed choices, never message text, and, in a later update, reading bank alert emails from Gmail and automatic backup to your own Google Drive, encrypted on the phone before it leaves."
       }
     },
     {
@@ -157,13 +157,13 @@
   out.</p>
 
   <blockquote>
-    <p>Budgetify reads your messages on the phone and never sends them to us or anyone else. Until now it has shipped
-    without Android's <code>INTERNET</code> permission at all, so the operating system refused any
-    connection. The next update adds the permission for three optional features, all off until you
-    turn them on — Gmail bank alerts, automatic backup to your own Google Drive, and usage statistics — and none
-    lets anyone read your messages: statistics events are built to hold only counts, yes/no values and
+    <p>Budgetify reads your messages on the phone and never sends them to us or anyone else. Until version 1.89.24
+    (December 2026) it shipped without Android's <code>INTERNET</code> permission at all, so the
+    operating system refused any connection. That version added the permission for optional
+    features, all off until you turn them on — usage statistics now, and Gmail bank alerts and
+    automatic backup to your own Google Drive in a later update — and none lets anyone read your messages: statistics events are built to hold only counts, yes/no values and
     fixed choices, never text, and a Drive backup is encrypted on the phone before it leaves.
-    <a href="../no-internet-permission/">What changes, and how to check it</a>.</p>
+    <a href="../no-internet-permission/">What uses it, and how to check it</a>.</p>
   </blockquote>
 
   <p>If you would rather not grant SMS access at all, deny it. Budgetify then works as an ordinary
@@ -189,7 +189,7 @@
     </details>
     <details>
       <summary>What if my bank stops texting me about small payments?</summary>
-      <p>Some banks are doing exactly that — HDFC Bank stops SMS alerts for UPI payments of ₹500 or less from 1 January 2027 — but they keep emailing every payment. From the next update, you can connect Gmail and Budgetify reads those alert emails instead: read-only, only from your bank's own alert addresses, and on your phone, so the mail never reaches us. It is optional and off until you turn it on. <a href="../privacy-policy/#gmail">How Gmail data is handled</a>.</p>
+      <p>Some banks are doing exactly that — HDFC Bank stops SMS alerts for UPI payments of ₹500 or less from 1 January 2027 — but they keep emailing every payment. In a later update you will be able to connect Gmail so Budgetify reads those alert emails instead: read-only, only from your bank's own alert addresses, and on your phone, so the mail never reaches us. It is optional and off until you turn it on. <a href="../privacy-policy/#gmail">How Gmail data is handled</a>.</p>
     </details>
     <details>
       <summary>Can it separate my own transfers from real spending?</summary>

@@ -55,18 +55,20 @@ Two rules when editing them:
 
 - **Every claim must be checkable.** Until November 2026 the strongest asset
   here was the no-`INTERNET`-permission claim, which a reader could falsify in a
-  minute. The Gmail update adds that permission (for Gmail bank alerts and
-  opt-in usage statistics, both off by default), so the pages now say so
-  plainly and point at what *is* still checkable: the Play permission list,
+  minute. Version 1.89.24 added that permission (for opt-in usage statistics now, and
+  Gmail bank alerts and Drive backup later, all off by default), so the pages say so plainly and point at what *is* still checkable: the Play permission list,
   the switches in the app, and the access shown at
   myaccount.google.com/permissions. Never bring the old claim back. Vague
   reassurance does not survive scrutiny and does not get cited.
-- **When the Gmail update reaches production**, flip the dated wording: the
-  pages say "the version on Google Play on 30 November 2026 has no INTERNET
-  permission; the next update adds it". Grep for `30 November 2026` and
-  `next update` across the pages, `llms.txt` and the JSON-LD, and rewrite them
-  in the past tense. The Gmail section of the Privacy Policy must stay — Google's
-  OAuth verification checks it.
+- **Where the internet permission stands (11 December 2026).** Version 1.89.24,
+  on Google Play from 10 December 2026, added `INTERNET`. Only usage statistics
+  use it so far; Gmail bank alerts and Drive backup are in testing (reading Gmail
+  waits on Google's approval). The pages say "since version 1.89.24" for the
+  permission and "in a later update" for Gmail and Drive. **When Gmail alerts
+  and Drive backup reach production**, grep for `later update`, `arrive` and
+  `current version` across the pages, `llms.txt` and the JSON-LD, and rewrite
+  them in the present tense with the version that shipped them. The Gmail section
+  of the Privacy Policy must stay — Google's OAuth verification checks it.
 - **State the limitations.** `ACCESS_NETWORK_STATE` is disclosed on the
   permission page even though it weakens the headline slightly, because a
   reader running `adb` will find it. Omitting it would turn a verifiable claim

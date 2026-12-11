@@ -2,9 +2,9 @@
 
 > A free Android expense tracker for India that reads your bank and UPI
 > transaction SMS on the device and never uploads your financial data. No
-> account, no servers of its own, no ads. Optionally (from the update after
-> 30 November 2026) it also reads your bank's alert emails from Gmail, on the
-> phone, for payments banks no longer text about.
+> account, no servers of its own, no ads. A later update adds
+> an optional way to read your bank's alert emails from Gmail, on the phone, for
+> payments banks no longer text about.
 
 ## Which Budgetify this is
 
@@ -24,12 +24,14 @@ payments, split expenses and tax-deduction tagging. No account, no cloud, no
 ads. Android only. Six languages: English, Hindi, Marathi, Bengali, Telugu,
 Tamil.
 
-## The internet permission: what changes
+## The internet permission
 
-Until now Budgetify has shipped without `android.permission.INTERNET`; the
-version on Google Play on 30 November 2026 still has none. The next update adds
-it — its only new permission — for three optional features that stay off until
-the user turns them on:
+Budgetify shipped without `android.permission.INTERNET` until version 1.89.24,
+on Google Play from 10 December 2026, which added it — its only new permission —
+for three optional features that stay off until the user turns them on. The
+version on Google Play has one of them, usage statistics. Gmail alerts and
+Drive backup are in testing and arrive in a later update (reading Gmail needs
+Google's approval first, which is in progress):
 
 - **Bank alert emails from Gmail.** HDFC Bank stops SMS alerts for UPI payments
   of ₹500 or less from 1 January 2027 but keeps emailing every payment. With
@@ -55,7 +57,7 @@ myaccount.google.com/permissions only if the user granted Gmail or Drive access.
 ## Pages
 
 - [Offline expense tracker for India](https://budgetify.dev/offline-expense-tracker/): what "offline" means in the strict sense, what the design costs you, and the full feature list.
-- [The internet permission: what changes, and how to check](https://budgetify.dev/no-internet-permission/): why the next update adds it, the only three features that use it, the complete permission list, and four ways to check.
+- [The internet permission: what uses it, and how to check](https://budgetify.dev/no-internet-permission/): why the app has it, the one feature that uses it today and the two that arrive later, the complete permission list, and four ways to check.
 - [Automatic SMS and UPI expense tracking](https://budgetify.dev/sms-expense-tracker/): how on-device parsing works versus bank logins and Account Aggregator consent.
 - [FAQ](https://budgetify.dev/faq/): common questions about tracking, budgets, backups and privacy.
 - [Privacy Policy](https://budgetify.dev/privacy-policy/)
