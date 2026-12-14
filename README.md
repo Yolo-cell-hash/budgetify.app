@@ -69,6 +69,10 @@ Two rules when editing them:
   `current version` across the pages, `llms.txt` and the JSON-LD, and rewrite
   them in the present tense with the version that shipped them. The Gmail section
   of the Privacy Policy must stay — Google's OAuth verification checks it.
+- **Payment and bank app alerts (14 December 2026).** The opt-in alert reader is
+  in closed testing as 1.89.27. The pages say "from version 1.89.27", which holds
+  before and after it reaches production. Keep the text in step with section 4 of
+  the app's own `assets/legal/privacy_policy.md`.
 - **State the limitations.** `ACCESS_NETWORK_STATE` is disclosed on the
   permission page even though it weakens the headline slightly, because a
   reader running `adb` will find it. Omitting it would turn a verifiable claim
