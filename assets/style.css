@@ -125,6 +125,7 @@ dl.kv dd{margin:2px 0 0;color:var(--ink-soft)}
   main.wrap{padding-top:30px}
   table,th,td{font-size:13.5px}
   tbody td:first-child{white-space:normal}
+  code{white-space:normal;overflow-wrap:break-word}
   .topnav{gap:14px}.topnav a{font-size:13.5px}
 }
 @media print{.topbar,footer .fnav{display:none}body{background:#fff}.hero{color:#000}}

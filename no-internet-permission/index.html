@@ -210,11 +210,17 @@
       <tr><td><code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, <code>RECEIVE_BOOT_COMPLETED</code></td><td>Scheduled background scans, so a message that arrives while the app is closed still gets read</td></tr>
       <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>Pulled in by the AndroidX WorkManager library. Reads <em>whether</em> a connection exists</td></tr>
       <tr><td><code>INTERNET</code> — <strong>new in 1.89.24</strong></td><td>Only the optional features above: usage statistics today, and Gmail bank alerts and Drive backup when they arrive</td></tr>
-      <tr><td><code>com.android.vending.BILLING</code></td><td>Purchases of the optional paid upgrade, handled entirely by Google Play</td></tr>
-      <tr><td><code>READ_EXTERNAL_STORAGE</code> (Android 12 and older only)</td><td>Carried by the system file picker, used only to let you choose a backup or statement file</td></tr>
-      <tr><td><code>…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></td><td>Declared by AndroidX so that only Budgetify itself can trigger its own internal receivers</td></tr>
+      <tr><td><code>com.android.<wbr>vending.<wbr>BILLING</code></td><td>Purchases of the optional paid upgrade, handled entirely by Google Play</td></tr>
+      <tr><td><code>READ_<wbr>EXTERNAL_<wbr>STORAGE</code> (Android 12 and older only)</td><td>Carried by the system file picker, used only to let you choose a backup or statement file</td></tr>
+      <tr><td><code>…DYNAMIC_<wbr>RECEIVER_<wbr>NOT_<wbr>EXPORTED_<wbr>PERMISSION</code></td><td>Declared by AndroidX so that only Budgetify itself can trigger its own internal receivers</td></tr>
     </tbody>
   </table>
+
+  <p>From version 1.89.27 there is one more access, which Android grants on its own settings screen
+  rather than as a permission in this list: <strong>notification access</strong>. It is off until you
+  switch on payment and bank app alerts in <em>Settings → SMS &amp; App Alerts</em> and allow it.
+  Android's access covers every notification, so Budgetify checks the app first and drops anything not
+  on its fixed list. <a href="../privacy-policy/#app-alerts">How app alerts are handled</a>.</p>
 
   <h2>Common questions</h2>
   <div class="faq">

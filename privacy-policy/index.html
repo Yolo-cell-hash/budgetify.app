@@ -40,7 +40,7 @@
   <p class="eyebrow">Budgetify</p>
   <h1>Privacy Policy</h1>
   <div class="divider"></div>
-  <p class="meta"><b>Effective date:</b> 10 December 2026<br>
+  <p class="meta"><b>Effective date:</b> 14 December 2026<br>
   <b>Applies to:</b> the Budgetify Android application ("Budgetify", "the app", "we", "us")</p>
 
   <h2>The short version</h2>
@@ -71,6 +71,7 @@
     <thead><tr><th>What</th><th>Why the app uses it</th></tr></thead>
     <tbody>
       <tr><td>Bank transaction SMS</td><td>To automatically detect your income and expenses (see section 4).</td></tr>
+      <tr><td>Payment alerts from your payment and bank apps, if you switch that on</td><td>To track payments your bank no longer texts about (see <a href="#app-alerts">section 4</a>).</td></tr>
       <tr><td>Bank alert emails from Gmail, if you connect it</td><td>To track payments your bank emails about but no longer texts (see section 5).</td></tr>
       <tr><td>Transactions you add manually</td><td>To track spending the app didn't detect automatically.</td></tr>
       <tr><td>Tags / categories</td><td>To organise spending (e.g. Food &amp; Dining, Travel), including tags you create.</td></tr>
@@ -94,12 +95,12 @@
     <li>how you have set up the app's own features, kept current: your current and longest streak and how many streak freezes you hold; how many royal avatars you own, which ones, and which one you wear; your theme and app language; whether Gamified Budgets is on; and whether you are on the free plan, the free trial or a Plus plan;</li>
     <li>details Google Analytics adds to every app it measures: random IDs created for this installation of the app, your device model, Android version, app version, language, time zone, approximate country (worked out by Google from the connection), and when and for how long the app is used.</li>
   </ul>
-  <p><strong>Never sent:</strong> amounts, balances, payees, merchants, bank names, account or card numbers, message or email text, notes, tags, or anything you type. The app is built so that an event cannot carry text, only counts, yes/no values and fixed choices.</p>
+  <p><strong>Never sent:</strong> amounts, balances, payees, merchants, bank names, account or card numbers, message, alert or email text, notes, tags, or anything you type. The app is built so that an event cannot carry text, only counts, yes/no values and fixed choices.</p>
   <p>We use these statistics only to understand how the app is used — which features people rely on, where they get stuck, what to improve. They are not used for advertising: the app does not collect the device advertising ID, and ad features in Google Analytics are switched off. The random ID is not linked to your name or to any account.</p>
   <p>Google keeps event-level data for two months; reports built from it are aggregated. Google processes this data under its own terms and <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">privacy policy</a>.</p>
   <p>You can change your answer at any time in Settings → Privacy &amp; Security. Switching it off stops collection and deletes any statistics still waiting on your device; the app then starts a new random ID if you ever switch it back on.</p>
 
-  <h2><span class="num">4.</span>How Budgetify handles your SMS messages</h2>
+  <h2><span class="num">4.</span>How Budgetify handles your SMS messages and app alerts</h2>
   <p>Because bank alerts arrive by SMS, Budgetify can request the <code>READ_SMS</code> and <code>RECEIVE_SMS</code> permissions to detect transactions automatically. We treat this access with the seriousness it deserves:</p>
   <ul>
     <li><strong>Purpose limitation.</strong> SMS access is used for <strong>one purpose only</strong>: to identify bank and financial transaction messages and extract the amount, date, merchant/payee, and account so they can become entries in your ledger.</li>
@@ -107,6 +108,14 @@
     <li><strong>Selective storage.</strong> Budgetify focuses on transactional messages from banks and payment services. The relevant message text is stored <strong>only</strong> in the app's private, on-device database so it can power features like re-tagging and duplicate detection.</li>
     <li><strong>No transmission, ever.</strong> Message content is never sent to us or to anyone else, and never included in usage statistics. It leaves your phone only inside an encrypted backup: one you save yourself, or the daily one you can choose to send to your own Google Drive (section 7).</li>
     <li><strong>Your choice.</strong> Automatic SMS tracking is a convenience you can decline. You may deny the SMS permission (or revoke it in Android Settings) and continue using Budgetify by entering transactions manually.</li>
+  </ul>
+  <h3 id="app-alerts">Payment and bank app alerts (only if you switch it on)</h3>
+  <p>Banks have begun to stop SMS for small UPI payments. From version 1.89.27, Budgetify can read the alerts shown by your payment and bank apps instead. This is off until you switch it on in Settings → SMS &amp; App Alerts and then allow notification access on Android's own screen:</p>
+  <ul>
+    <li><strong>Only the apps listed there.</strong> Android's notification access covers every notification on the phone. Budgetify checks which app an alert came from before anything else, and drops it at once if that app is not on the list shown in Settings. Alerts from messaging, mail and all other apps are never stored or looked at further.</li>
+    <li><strong>Only payments.</strong> From the listed apps, alerts that name no amount and alerts carrying a one-time password (OTP) are dropped without being stored. From the rest, the app takes the amount, date, payee and account.</li>
+    <li><strong>On your device.</strong> Alerts are read on your phone. One that names an amount waits in the app's private storage until Budgetify has read it, and is cleared from there the next time you open the app. The text of one that became a transaction is kept with that transaction, like an SMS. None of it is sent to us or to anyone else, or included in usage statistics; it leaves your phone only inside an encrypted backup, as with SMS above.</li>
+    <li><strong>Your choice.</strong> Switch it off at any time in the same place, which also deletes the alerts waiting there. You can remove the access itself in Android Settings. Transactions already recorded stay until you delete them.</li>
   </ul>
 
   <h2 id="gmail"><span class="num">5.</span>Bank alert emails from Gmail (only if you connect it)</h2>
@@ -128,6 +137,7 @@
     <thead><tr><th>Permission</th><th>Why Budgetify uses it</th></tr></thead>
     <tbody>
       <tr><td><code>RECEIVE_SMS</code>, <code>READ_SMS</code></td><td>Detect bank transaction messages automatically (section 4). Optional — you can use the app without it.</td></tr>
+      <tr><td>Notification access (<code>BIND_<wbr>NOTIFICATION_<wbr>LISTENER_<wbr>SERVICE</code>)</td><td>From version 1.89.27: read payment alerts from the payment and bank apps listed in Settings (<a href="#app-alerts">section 4</a>). Off until you switch it on and allow it on Android's own screen.</td></tr>
       <tr><td><code>POST_NOTIFICATIONS</code></td><td>Show on-device alerts: new-transaction prompts, budget threshold warnings, and bill/reminder notices.</td></tr>
       <tr><td><code>USE_BIOMETRIC</code></td><td>Let you lock the app behind your device's fingerprint/face unlock, if you enable it.</td></tr>
       <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Since version 1.89.24 (see the note at the top): send usage statistics, only if you agree to them (section 3); fetch your bank's alert emails from Gmail, only if you connect it (section 5); and save encrypted backups to your Google Drive, only if you turn automatic backup on (section 7).</td></tr>
